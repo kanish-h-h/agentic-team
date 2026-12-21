@@ -1,0 +1,11 @@
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+
+WORKDIR /app
+
+COPY apps/worker/pyproject.toml /app/apps/worker/pyproject.toml
+COPY apps/worker/src /app/apps/worker/src
+
+WORKDIR /app/apps/worker
+RUN uv sync --no-dev
+
+CMD [".venv/bin/python", "-m", "worker.entrypoints.worker"]
